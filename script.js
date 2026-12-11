@@ -6,7 +6,7 @@ const jobList = document.getElementById("jobList");
 function render() {
   jobList.innerHTML = "";
   if (jobs.length === 0) {
-    jobList.innerHTML = "<p>Abhi koi job nahi hai. Upar se add kar!</p>";
+    jobList.innerHTML = "<p>No jobs added yet. Add your first application to get started.!</p>";
   }
   jobs.forEach((job, index) => {
     const div = document.createElement("div");
