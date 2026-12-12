@@ -1,53 +1,35 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>CareerOS - Job Tracker</title>
+  <title>CareerOS</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header>
-    <h1>🚀 CareerOS</h1>
-    <p>Track your job applications. Stay organized. Get hired.</p>
-  </header>
+
+  <h1>CareerOS</h1>
+  <p>Track your job applications. Stay organized. Get hired.</p>
 
   <div class="stats">
-    <div class="card">Total<br><b id="total">0</b></div>
-    <div class="card">Applied<br><b id="applied">0</b></div>
-    <div class="card">Interview<br><b id="interview">0</b></div>
-    <div class="card">Offer<br><b id="offer">0</b></div>
-    <div class="card">Rejected<br><b id="rejected">0</b></div>
+    <p>Total: <span id="totalJobs">0</span></p>
+    <p>Applied: <span id="appliedJobs">0</span></p>
+    <p>Interview: <span id="interviewJobs">0</span></p>
   </div>
 
-  <div class="main">
-    <form id="jobForm">
-      <h2>+ Add New Job</h2>
-      <label>Company Name:</label>
-      <input type="text" id="company" placeholder="e.g.: Google" required>
-
-      <label>Job Role:</label>
-      <input type="text" id="role" placeholder="e.g.: Forward Deployed Engineer" required>
-
-      <label>Location:</label>
-      <input type="text" id="location" placeholder="e.g.: Gurgaon / Remote">
-
-      <label>Status:</label>
-      <select id="status">
-        <option value="Applied">Applied</option>
-        <option value="Interview">Interview</option>
-        <option value="Offer">Offer</option>
-        <option value="Rejected">Rejected</option>
-      </select>
-
-      <button type="submit">Add Job</button>
-    </form>
-
-    <div>
-      <h2>My Jobs</h2>
-      <div id="jobList"></div>
-    </div>
+  <div class="form">
+    <input id="companyInput" placeholder="Company - e.g. Google">
+    <input id="roleInput" placeholder="Role - e.g. Frontend Developer">
+    <select id="statusInput">
+      <option value="Applied">Applied</option>
+      <option value="Interview">Interview</option>
+      <option value="Offer">Offer</option>
+      <option value="Rejected">Rejected</option>
+    </select>
+    <button onclick="addJob()">Add Job</button>
   </div>
+
+  <input id="searchInput" placeholder="Search company..." onkeyup="showJobs()">
+
+  <div id="jobList"></div>
 
   <script src="script.js"></script>
 </body>

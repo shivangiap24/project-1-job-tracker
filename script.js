@@ -1,51 +1,58 @@
-let jobs = JSON.parse(localStorage.getItem("jobs") || "[]");
+// 1. Pehle purani jobs yaad karo, nahi to khali dabba banao
+let jobs = JSON.parse(localStorage.getItem("myJobs")) || [];
 
-const form = document.getElementById("jobForm");
-const jobList = document.getElementById("jobList");
+function addJob() {
+  let company = document.getElementById("companyInput").value;
+  let role = document.getElementById("roleInput").value;
+  let status = document.getElementById("statusInput").value;
 
-function render() {
-  jobList.innerHTML = "";
-  if (jobs.length === 0) {
-    jobList.innerHTML = "<p>No jobs added yet. Add your first application to get started.!</p>";
+  if (company === "" || role === "") {
+    alert("Company aur Role dono likho!");
+    return;
   }
-  jobs.forEach((job, index) => {
-    const div = document.createElement("div");
-    div.className = "job";
-    div.innerHTML = `
-      <div>
-        <b>${job.company} - ${job.role}</b><br>
-        <small>${job.location} | ${job.status}</small>
-      </div>
-      <button class="delete" onclick="deleteJob(${index})">Delete</button>
-    `;
-    jobList.appendChild(div);
-  });
 
-  document.getElementById("total").innerText = jobs.length;
-  document.getElementById("applied").innerText = jobs.filter(j => j.status === "Applied").length;
-  document.getElementById("interview").innerText = jobs.filter(j => j.status === "Interview").length;
-  document.getElementById("offer").innerText = jobs.filter(j => j.status === "Offer").length;
-  document.getElementById("rejected").innerText = jobs.filter(j => j.status === "Rejected").length;
+  let newJob = { company: company, role: role, status: status };
+  jobs.push(newJob);
+
+  // 2. Jobs ko yaad rakhne ke liye save karo
+  localStorage.setItem("myJobs", JSON.stringify(jobs));
+
+  document.getElementById("companyInput").value = "";
+  document.getElementById("roleInput").value = "";
+
+  showJobs();
+}
+
+function showJobs() {
+  let search = document.getElementById("searchInput").value.toLowerCase();
+  let list = document.getElementById("jobList");
+  list.innerHTML = "";
+
+  let total = jobs.length;
+  let applied = jobs.filter(job => job.status === "Applied").length;
+  let interview = jobs.filter(job => job.status === "Interview").length;
+
+  document.getElementById("totalJobs").textContent = total;
+  document.getElementById("appliedJobs").textContent = applied;
+  document.getElementById("interviewJobs").textContent = interview;
+
+  jobs.forEach((job, index) => {
+    if (job.company.toLowerCase().includes(search)) {
+      list.innerHTML += `
+        <div class="job-card">
+          <h3>${job.company} - ${job.role}</h3>
+          <p>Status: ${job.status}</p>
+          <button onclick="deleteJob(${index})">Delete</button>
+        </div>
+      `;
+    }
+  });
 }
 
 function deleteJob(index) {
   jobs.splice(index, 1);
-  localStorage.setItem("jobs", JSON.stringify(jobs));
-  render();
+  localStorage.setItem("myJobs", JSON.stringify(jobs));
+  showJobs();
 }
 
-form.addEventListener("submit", (e) => {
-  e.preventDefault();
-  const job = {
-    company: document.getElementById("company").value,
-    role: document.getElementById("role").value,
-    location: document.getElementById("location").value || "Remote",
-    status: document.getElementById("status").value
-  };
-  jobs.push(job);
-  localStorage.setItem("jobs", JSON.stringify(jobs));
-  form.reset();
-  render();
-});
-
-render();
+showJobs();
